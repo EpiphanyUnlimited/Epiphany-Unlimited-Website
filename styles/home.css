@@ -34,7 +34,8 @@ body { margin: 0; background: var(--ink); overflow-x: hidden; }
 .ep-brand__name { font-family: var(--display); font-size: 1.2rem; }
 .ep-brand__name b { color: var(--glass); font-weight: 600; }
 .ep-nav { display: flex; align-items: center; gap: 1.75rem; }
-.ep-nav a:not(.ep-btn):hover { color: var(--glow); }
+.ep-nav a:not(.ep-btn):hover, .ep-nav button:hover { color: var(--glow); }
+.ep-nav [aria-current] { text-decoration: underline; text-decoration-color: var(--brass); text-decoration-thickness: 2px; text-underline-offset: .4em; }
 .ep-menu { display: none; font-weight: 600; padding: .6rem 1rem; border: 1px solid var(--rule); border-radius: 999px; }
 
 /* Shared type */
@@ -213,7 +214,8 @@ body { margin: 0; background: var(--ink); overflow-x: hidden; }
   .ep-menu { display: block; }
   .ep-nav { display: none; position: absolute; inset: 100% 0 auto; flex-direction: column; align-items: stretch; gap: 0; padding: .5rem 1.25rem 1.5rem; background: var(--ink); border-bottom: 1px solid var(--rule); }
   .ep-nav.is-open { display: flex; }
-  .ep-nav a:not(.ep-btn) { padding-block: .85rem; border-bottom: 1px solid var(--rule); font-size: 1.125rem; }
+  .ep-nav button { text-align: left; }
+  .ep-nav a:not(.ep-btn), .ep-nav button { padding-block: .85rem; border-bottom: 1px solid var(--rule); font-size: 1.125rem; }
   .ep-nav .ep-btn { margin-top: 1.25rem; }
   .ep-split, .ep-lead, .ep-carte { grid-template-columns: 1fr; }
   .ep-how ol { grid-template-columns: 1fr 1fr; }

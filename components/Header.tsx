@@ -5,15 +5,22 @@ const links = [
   { label: 'Services', id: 'services' },
   { label: 'How it works', id: 'how-it-works' },
   { label: 'Our work', id: 'work' },
-  { label: 'About', id: 'about' },
 ];
+
+const pages = [
+  { label: 'Products', id: 'products' },
+  { label: 'About', id: 'about' },
+] as const;
 
 interface HeaderProps {
   /** Go to a section of the homepage, from any page. */
   onNavigate: (id: string) => void;
+  /** Open one of the site's own pages. */
+  onOpenPage: (page: 'about' | 'products') => void;
+  currentPage: string;
 }
 
-const Header: React.FC<HeaderProps> = ({ onNavigate }) => {
+const Header: React.FC<HeaderProps> = ({ onNavigate, onOpenPage, currentPage }) => {
   const [open, setOpen] = useState(false);
 
   useEffect(() => {
@@ -48,6 +55,10 @@ const Header: React.FC<HeaderProps> = ({ onNavigate }) => {
         <nav id="ep-nav" className={`ep-nav${open ? ' is-open' : ''}`} aria-label="Main">
           {links.map(l => (
             <a key={l.id} href={`#${l.id}`} onClick={go(l.id)}>{l.label}</a>
+          ))}
+          {pages.map(p => (
+            <button key={p.id} type="button" aria-current={currentPage === p.id ? 'page' : undefined}
+              onClick={() => { setOpen(false); onOpenPage(p.id); }}>{p.label}</button>
           ))}
           <a href="#contact" onClick={go('contact')} className="ep-btn ep-btn--small">Get a free story sample</a>
         </nav>

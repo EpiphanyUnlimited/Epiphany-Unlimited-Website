@@ -39,7 +39,7 @@ const App: React.FC = () => {
       {legalType && <LegalOverlay type={legalType} onClose={() => setLegalType(null)} />}
 
       <ParallaxBackground />
-      <Header onNavigate={goToSection} />
+      <Header onNavigate={goToSection} onOpenPage={openPage} currentPage={currentPage} />
 
       {currentPage === 'home' ? (
         <Home
