@@ -31,7 +31,7 @@ const faqs = [
   ['I don’t have anything organized. Is that a problem?', 'No. That’s the reason to call us. Bring what you have.'],
   ['Can I order just one thing?', 'Yes. Every service is available à la carte. Tell us the piece you need and we’ll quote it after a short consultation. The more you order, the lower the price per piece.'],
   ['Will it look like AI made it?', 'We build around your real voice, photos and people. You approve everything before it’s published.'],
-  ['Who owns the finished work?', 'You choose. The standard price lets you use the finished pieces in your own marketing for as long as you like. For about a third more, we transfer our rights and the editable files to you. Your own story, photos and recordings are always yours.'],
+  ['Who owns the finished work?', 'You choose. The standard price lets you use the finished pieces in your own marketing for as long as you like. For about a third more, we transfer our rights and the editable files to you. Your own story, photos and recordings are always yours. A Company Brain runs on our software, which we license to you, so that part stays ours.'],
   ['What happens to my photos and recordings?', 'We use them only for your project, and we delete them whenever you ask.'],
   ['What does it cost?', 'Your first finished video starts at $750. Story packages start at $2,400. A website with a voice agent starts at $5,900, plus $350 a month. Single pieces and larger orders are quoted after a consultation. You always see the price before we start.'],
 ];
@@ -268,6 +268,11 @@ const Home: React.FC<HomeProps> = ({ onNavigate, onAboutClick, onProductsClick }
           <p className="ep-rights__note">
             Start with “Use it” and upgrade within 12 months by paying the difference. Websites and voice agents
             stay live while your monthly plan is active.
+          </p>
+          <p className="ep-rights__note">
+            A Company Brain runs on our own software. With “Own it,” the setup we make for you is yours. The software
+            stays ours, and you get a license to use it in your company. If you end the monthly plan, you keep your
+            copy and can go on using it. Updates, support and anything we host for you stop.
           </p>
         </div>
       </section>
