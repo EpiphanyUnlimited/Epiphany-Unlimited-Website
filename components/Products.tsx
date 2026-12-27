@@ -7,7 +7,7 @@ const products = [
     desc: "The world's first AI coloring book engine that preserves exact facial likeness. Turning uploaded images into professional line-art for families and creators in seconds!",
     tag: "Creative Tech",
     status: "Available",
-    link: "https://colorableai.netlify.app",
+    link: "https://play.google.com/store/apps/details?id=com.magiccoloringbook.colorable",
     // Verified Teddy Bear Image
     imageUrl: "https://images.unsplash.com/photo-1591160690555-5debfba289f0?auto=format&fit=crop&q=80&w=1000",
     showStamp: false
@@ -18,7 +18,7 @@ const products = [
     desc: "FormWiz analyzes your PDF documents and interviews you to gather the answers. No more typing on tiny mobile screens or deciphering complex paperwork.",
     tag: "Strategic Ops",
     status: "Available",
-    link: "https://formwiz.app",
+    link: "https://play.google.com/store/apps/details?id=com.epiphanyunlimited.formwiz",
     showStamp: false
   },
   {
@@ -217,7 +217,7 @@ const Products: React.FC<{ onBack: () => void }> = ({ onBack }) => {
                     rel="noopener noreferrer"
                     className="h-14 px-8 rounded-2xl bg-white text-black font-black uppercase tracking-widest text-[10px] hover:bg-white/90 transition-all flex items-center gap-3 no-underline inline-flex"
                   >
-                    Learn More
+                    Get it on Google Play
                     <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M17 8l4 4m0 0l-4 4m4-4H3"></path></svg>
                   </a>
                 ) : (
