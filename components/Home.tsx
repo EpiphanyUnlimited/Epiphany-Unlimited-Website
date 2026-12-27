@@ -1,5 +1,6 @@
 import React, { useEffect, useRef } from 'react';
 import ContactForm from './ContactForm';
+import FormDemo from './FormDemo';
 import ShopScene from './ShopScene';
 
 const exchange = [
@@ -165,11 +166,7 @@ const Home: React.FC<HomeProps> = ({ onNavigate, onAboutClick, onProductsClick }
               <a className="ep-link" href="https://play.google.com/store/apps/details?id=com.magiccoloringbook.colorable" target="_blank" rel="noopener noreferrer">Get Colorable on Google Play</a>
             </article>
             <article>
-              <div className="ep-formdemo" aria-hidden="true">
-                <p className="ask">What name should go on the form?</p>
-                <p className="say">Rosa Delgado</p>
-                <dl><dt>Full name</dt><dd>Rosa Delgado</dd><dt>Date</dt><dd /></dl>
-              </div>
+              <FormDemo />
               <h3>FormWiz</h3>
               <p>Fills in PDF forms by asking you questions out loud.</p>
               <a className="ep-link" href="https://play.google.com/store/apps/details?id=com.epiphanyunlimited.formwiz" target="_blank" rel="noopener noreferrer">Get FormWiz on Google Play</a>
