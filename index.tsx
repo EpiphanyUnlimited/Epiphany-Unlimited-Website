@@ -1,6 +1,10 @@
 
 import React from 'react';
 import ReactDOM from 'react-dom/client';
+import '@fontsource-variable/literata';
+import '@fontsource-variable/hanken-grotesk';
+import './styles/site.css';
+import './styles/home.css';
 import App from './App';
 
 const rootElement = document.getElementById('root');
