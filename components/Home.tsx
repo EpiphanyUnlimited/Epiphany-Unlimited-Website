@@ -188,8 +188,8 @@ const Home: React.FC<HomeProps> = ({ onNavigate, onAboutClick, onProductsClick }
               <a className="ep-link" href="https://www.amazon.com/dp/B0HFMFHG64" target="_blank" rel="noopener noreferrer">See the dinosaur book on Amazon</a>
             </article>
             <article className="ep-book">
-              <img src="/media/unicorn-cover.webp" width={900} height={675} loading="lazy" alt="Cover of Legend of the Cow Print Unicorn: a black and white spotted unicorn beside a stream" />
-              <h3>Legend of the Cow Print Unicorn</h3>
+              <img src="/media/unicorn-cover.webp" width={900} height={675} loading="lazy" alt="Cover of Legend of the Cowprint Unicorn: a black and white spotted unicorn beside a stream" />
+              <h3>Legend of the Cowprint Unicorn</h3>
               <p className="by">A children’s book by Brian Ballentine</p>
               <p>
                 Teased for looking different, a young unicorn named Clover discovers that what sets her apart is what

@@ -53,6 +53,7 @@ const App: React.FC = () => {
       {showThankYou && <ThankYou onClose={() => setShowThankYou(false)} />}
       {legalType && <LegalOverlay type={legalType} onClose={() => setLegalType(null)} />}
 
+      <ParallaxBackground />
       <Header onNavigate={goToSection} />
 
       {currentPage === 'home' ? (
@@ -62,12 +63,9 @@ const App: React.FC = () => {
           onProductsClick={() => openPage('products')}
         />
       ) : (
-        <>
-          <ParallaxBackground />
-          {currentPage === 'about'
-            ? <About onBack={() => openPage('home')} />
-            : <Products onBack={() => openPage('home')} />}
-        </>
+        currentPage === 'about'
+          ? <About onBack={() => openPage('home')} />
+          : <Products onBack={() => openPage('home')} />
       )}
 
       <Footer

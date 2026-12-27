@@ -1,13 +1,11 @@
-import React, { useEffect, useRef, useState } from 'react';
-import AnimatedLogo from './AnimatedLogo';
+import React, { useEffect, useRef } from 'react';
 
 const ParallaxBackground: React.FC = () => {
-  const [offsetY, setOffsetY] = useState(0);
   const canvasRef = useRef<HTMLCanvasElement>(null);
+  const bulbRef = useRef<SVGSVGElement>(null);
 
   useEffect(() => {
-    const handleScroll = () => setOffsetY(window.pageYOffset);
-    window.addEventListener('scroll', handleScroll, { passive: true });
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
     const canvas = canvasRef.current;
     if (!canvas) return;
@@ -20,10 +18,8 @@ const ParallaxBackground: React.FC = () => {
     const resizeCanvas = () => {
       canvas.width = window.innerWidth;
       canvas.height = window.innerHeight;
+      if (reducedMotion) drawLogoBackground();
     };
-
-    window.addEventListener('resize', resizeCanvas);
-    resizeCanvas();
 
     const drawLogoBackground = () => {
       time += 0.015;
@@ -32,10 +28,11 @@ const ParallaxBackground: React.FC = () => {
 
       ctx.clearRect(0, 0, canvas.width, canvas.height);
 
-      // Reversed Parallax Scroll Effect (Changed from negative to positive, now requesting reversal back or to specific direction)
-      // Original code had `offsetY * 0.12`. User says "wrong direction".
-      // I will invert it to `-offsetY * 0.12`.
-      const ty = -offsetY * 0.12;
+      // Drift a set distance over the whole page, so the graphics stay in view behind every section.
+      const maxScroll = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+      const progress = Math.min(1, window.scrollY / maxScroll) - 0.5;
+      const ty = reducedMotion ? 0 : -progress * canvas.height * 0.4;
+      if (bulbRef.current) bulbRef.current.style.transform = `translateY(${ty * 0.4}px) scale(1.8)`;
 
       ctx.save();
       ctx.translate(centerX, centerY + ty);
@@ -123,34 +120,45 @@ const ParallaxBackground: React.FC = () => {
 
       ctx.restore();
 
-      animationFrameId = requestAnimationFrame(drawLogoBackground);
+      if (!reducedMotion) animationFrameId = requestAnimationFrame(drawLogoBackground);
     };
 
-    drawLogoBackground();
+    window.addEventListener('resize', resizeCanvas);
+    resizeCanvas();
+    if (!reducedMotion) drawLogoBackground();
 
     return () => {
-      window.removeEventListener('scroll', handleScroll);
       window.removeEventListener('resize', resizeCanvas);
       cancelAnimationFrame(animationFrameId);
     };
-  }, [offsetY]);
+  }, []);
 
   return (
-    <div className="fixed inset-0 pointer-events-none -z-20 overflow-hidden">
-      <div
-        className="absolute inset-0 flex items-center justify-center opacity-[0.05] scale-[1.8] pointer-events-none blur-[2px]"
-        style={{ transform: `translateY(${-offsetY * 0.05}px) scale(1.8)` }}
-      >
-        <AnimatedLogo className="w-full h-full max-w-[90vh] max-h-[90vh]" />
-      </div>
+    <div className="fixed inset-0 pointer-events-none -z-20 overflow-hidden" aria-hidden="true">
+      {/* Soft color glows */}
+      <div className="absolute -top-[10%] -left-[10%] w-[60%] h-[60%] bg-blue-600/20 blur-[120px] rounded-full"></div>
+      <div className="absolute top-[30%] -right-[5%] w-[40%] h-[40%] bg-indigo-600/20 blur-[120px] rounded-full"></div>
+      <div className="absolute -bottom-[15%] left-[15%] w-[50%] h-[50%] bg-blue-700/20 blur-[120px] rounded-full"></div>
 
-      <canvas
-        ref={canvasRef}
-        className="w-full h-full opacity-[0.18]"
-      />
+      {/* Oversized bulb outline */}
+      <svg
+        ref={bulbRef}
+        viewBox="0 0 24 24"
+        fill="none"
+        className="absolute inset-0 m-auto w-[90vh] h-[90vh] opacity-[0.07] blur-[2px]"
+        style={{ transform: 'scale(1.8)' }}
+      >
+        <path
+          d="M9 18h6m-3-15a7 7 0 0 0-7 7c0 2.5 2 4.5 2 7h10c0-2.5 2-4.5 2-7a7 7 0 0 0-7-7Z"
+          stroke="white" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"
+        />
+        <path d="M10 22h4" stroke="white" strokeWidth="1.8" strokeLinecap="round" />
+      </svg>
+
+      {/* Energy rays, bulb frame, orbiting electrons and core */}
+      <canvas ref={canvasRef} className="absolute inset-0 w-full h-full opacity-[0.35]" />
     </div>
   );
-
 };
 
 export default ParallaxBackground;

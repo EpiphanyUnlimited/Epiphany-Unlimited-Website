@@ -71,7 +71,7 @@ body { margin: 0; background: var(--ink); overflow-x: hidden; }
 .ep-pair { display: grid; grid-template-columns: 1fr 1fr; gap: 3rem 5rem; padding-block: 2.5rem; border-top: 1px solid var(--rule); }
 .ep-pair h3 { font-size: 1.75rem; margin-bottom: .75rem; }
 .ep-fit { margin-top: 1rem; color: var(--glass); }
-.ep-carte { display: grid; grid-template-columns: 5fr 7fr; gap: 2rem 5rem; margin-top: 1.5rem; padding: 2.5rem; background: var(--ink-2); border-radius: 1.25rem; }
+.ep-carte { display: grid; grid-template-columns: 5fr 7fr; gap: 2rem 5rem; margin-top: 1.5rem; padding: 2.5rem; background: rgba(27, 62, 124, .45); border-radius: 1.25rem; }
 .ep-carte p { margin: .75rem 0 1.25rem; }
 .ep-carte ul { columns: 2; column-gap: 2.5rem; font-size: 1.2rem; align-self: center; }
 .ep-carte li { break-inside: avoid; padding-block: .35rem; }
@@ -149,7 +149,7 @@ body { margin: 0; background: var(--ink); overflow-x: hidden; }
 .ep-faq summary { padding-block: 1.1rem; font-weight: 600; font-size: 1.2rem; cursor: pointer; }
 .ep-faq summary::marker { color: var(--brass); }
 .ep-faq details p { padding-bottom: 1.4rem; max-width: 40rem; color: #d6e5f8; }
-.ep-contact { background: var(--ink-2); padding-block: 6rem; }
+.ep-contact { background: rgba(27, 62, 124, .45); padding-block: 6rem; }
 .ep-contact .ep-lede { margin-top: 1rem; }
 .ep-form { display: grid; grid-template-columns: 1fr 1fr; gap: 1.25rem; }
 .ep-form label { display: grid; gap: .4rem; font-weight: 600; font-size: 1rem; }
@@ -163,7 +163,7 @@ body { margin: 0; background: var(--ink); overflow-x: hidden; }
 .ep-form--sent h3 { font-size: 1.9rem; margin-bottom: .5rem; }
 
 /* Footer */
-.ep-footer { background: var(--ink); color: #d6e5f8; padding-block: 2.5rem; position: relative; }
+.ep-footer { color: #d6e5f8; padding-block: 2.5rem; position: relative; }
 .ep-footer__row { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 1.5rem 3rem; line-height: 1.7; }
 .ep-footer ul { display: flex; flex-wrap: wrap; gap: .5rem 1.75rem; }
 .ep-footer a, .ep-footer button:hover { text-decoration: underline; text-underline-offset: .25em; }
