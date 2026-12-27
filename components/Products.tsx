@@ -1,239 +1,107 @@
-import React, { useState, useEffect } from 'react';
+import React from 'react';
+import ShopScene from './ShopScene';
+import FormDemo from './FormDemo';
 
-const products = [
-  {
-    id: "colorable",
-    title: "Colorable AI",
-    desc: "The world's first AI coloring book engine that preserves exact facial likeness. Turning uploaded images into professional line-art for families and creators in seconds!",
-    tag: "Creative Tech",
-    status: "Available",
-    link: "https://play.google.com/store/apps/details?id=com.magiccoloringbook.colorable",
-    // Verified Teddy Bear Image
-    imageUrl: "https://images.unsplash.com/photo-1591160690555-5debfba289f0?auto=format&fit=crop&q=80&w=1000",
-    showStamp: false
-  },
-  {
-    id: "formwiz",
-    title: "FormWiz AI",
-    desc: "FormWiz analyzes your PDF documents and interviews you to gather the answers. No more typing on tiny mobile screens or deciphering complex paperwork.",
-    tag: "Strategic Ops",
-    status: "Available",
-    link: "https://play.google.com/store/apps/details?id=com.epiphanyunlimited.formwiz",
-    showStamp: false
-  },
-  {
-    id: "movie-maker",
-    title: "Magic Mind Movie Maker",
-    desc: "Bring your mental vision to life with AI-driven cinematic sequences and storytelling flow.",
-    tag: "Future Vision",
-    status: "Coming Soon",
-    imageUrl: "https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&q=80&w=800",
-    showStamp: true
-  },
-  {
-    id: "watch-this",
-    title: "Watch This!",
-    desc: "The world's first cross-platform movie streaming recommendation engine. Find hidden gems, based on your previous searches and watch history.",
-    tag: "Media Intelligence",
-    status: "Coming Soon",
-    imageUrl: "https://images.unsplash.com/photo-1517604931442-7e0c8ed2963c?auto=format&fit=crop&q=80&w=800",
-    showStamp: true
-  }
+const raven = [
+  ['Answers from your own notes', 'Raven shows which note an answer came from, so your team can check it.'],
+  ['Built with your people', 'We sit down with your staff and write down how the work really gets done.'],
+  ['Kept up to date', 'Each process has an owner and a review date. Outdated notes are kept, but left out of the answers.'],
+  ['Yours to keep', 'Your information is stored as plain files you can open without Raven.'],
 ];
 
-const FormWizVisual = () => (
-  <div className="flex items-center justify-center gap-4 md:gap-8 text-white/90 p-4">
-    <div className="flex flex-col items-center gap-3">
-      <div className="w-16 h-16 bg-red-500/10 border border-red-500/20 rounded-2xl shadow-lg flex items-center justify-center transition-transform hover:scale-110">
-        <svg className="w-8 h-8 text-red-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="1.5" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
-      </div>
-      <span className="text-[9px] font-black uppercase tracking-[0.3em] opacity-40">PDF Icon</span>
-    </div>
-    
-    <div className="text-3xl font-light text-white/10 select-none">+</div>
-    
-    <div className="flex flex-col items-center gap-3">
-      <div className="w-16 h-16 bg-blue-500/10 border border-blue-500/20 rounded-2xl shadow-lg flex items-center justify-center transition-transform hover:scale-110">
-        <svg className="w-8 h-8 text-blue-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="1.5" d="M19 11a7 7 0 01-7 7m0 0a7 7 0 01-7-7m7 7v4m0 0H8m4 0h4m-4-8a3 3 0 01-3-3V5a3 3 0 116 0v6a3 3 0 01-3 3z"/></svg>
-      </div>
-      <span className="text-[9px] font-black uppercase tracking-[0.3em] opacity-40">Audio Icon</span>
-    </div>
+interface ProductsProps {
+  onNavigate: (id: string) => void;
+}
 
-    <div className="text-3xl font-light text-white/10 select-none">=</div>
-
-    <div className="flex flex-col items-center gap-3">
-      <div className="w-16 h-16 bg-emerald-500/10 border border-emerald-500/20 rounded-2xl shadow-lg flex items-center justify-center transition-transform hover:scale-110 relative">
-        <svg className="w-8 h-8 text-emerald-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="1.5" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4"/></svg>
-        <div className="absolute inset-0 bg-emerald-400/10 blur-xl rounded-full"></div>
-      </div>
-      <span className="text-[9px] font-black uppercase tracking-[0.3em] opacity-40 text-emerald-400/60">Form Icon</span>
-    </div>
-  </div>
-);
-
-const ColorableVisual = ({ imageUrl }: { imageUrl: string }) => {
-  const [scanPos, setScanPos] = useState(100);
-
-  useEffect(() => {
-    const interval = setInterval(() => {
-      setScanPos((prev) => (prev <= 0 ? 100 : prev - 0.5));
-    }, 20);
-    return () => clearInterval(interval);
-  }, []);
-
+const Products: React.FC<ProductsProps> = ({ onNavigate }) => {
+  const go = (id: string) => (e: React.MouseEvent) => { e.preventDefault(); onNavigate(id); };
   return (
-    <div className="relative w-full h-full group overflow-hidden bg-black flex items-center justify-center">
-      {/* Photo Side (Static background) */}
-      <img 
-        src={imageUrl} 
-        alt="Original Teddy Bear" 
-        className="absolute inset-0 w-full h-full object-cover grayscale-[0.1] brightness-90"
-      />
-
-      {/* Reveal Side: Procedural Ink Drawing on Paper */}
-      <div 
-        className="absolute inset-0 z-10 bg-white"
-        style={{ clipPath: `inset(0 0 0 ${scanPos}%)` }}
-      >
-        {/* Clean Paper Base */}
-        <div className="absolute inset-0 bg-[#f4f4f4] z-0"></div>
-        
-        {/* Drawing Image - Applying strong contrast filter to simulate line art */}
-        <img 
-          src={imageUrl} 
-          alt="Line Art Teddy Bear" 
-          className="absolute inset-0 w-full h-full object-cover z-10"
-          style={{ 
-            filter: 'grayscale(100%) contrast(15) brightness(1.3) invert(0)',
-            mixBlendMode: 'multiply'
-          }}
-        />
-        
-        {/* Paper Grain Overlay */}
-        <div className="absolute inset-0 opacity-[0.15] mix-blend-overlay z-20 pointer-events-none" style={{ backgroundImage: 'url("https://www.transparenttextures.com/patterns/natural-paper.png")' }}></div>
-      </div>
-
-      {/* Scanning Laser Beam */}
-      <div 
-        className="absolute inset-y-0 w-1 bg-gradient-to-b from-blue-400 via-white to-blue-400 shadow-[0_0_20px_#60a5fa,0_0_40px_rgba(255,255,255,0.5)] z-30 pointer-events-none"
-        style={{ left: `${scanPos}%` }}
-      >
-        <div className="absolute top-[20%] left-1/2 -translate-x-1/2 w-4 h-4 bg-white rounded-full blur-[4px] animate-pulse"></div>
-        <div className="absolute bottom-[20%] left-1/2 -translate-x-1/2 w-4 h-4 bg-white rounded-full blur-[4px] animate-pulse delay-100"></div>
-      </div>
-
-      {/* UI Badge */}
-      <div className="absolute bottom-6 right-8 z-40 px-5 py-2 rounded-full bg-black/80 backdrop-blur-xl border border-white/20 flex items-center gap-3">
-        <div className="w-2 h-2 rounded-full bg-blue-500 animate-ping"></div>
-        <p className="text-[10px] font-black uppercase tracking-[0.4em] text-blue-400">AI Rendering: Ink Variant (Teddy)</p>
-      </div>
-    </div>
-  );
-};
-
-const Products: React.FC<{ onBack: () => void }> = ({ onBack }) => {
-  return (
-    <div className="min-h-screen bg-transparent pt-32 pb-20 selection:bg-blue-500/30">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <button 
-          onClick={onBack}
-          className="mb-12 flex items-center gap-2 text-white/40 hover:text-white transition-colors group font-geist reveal"
-        >
-          <svg className="w-5 h-5 transform group-hover:-translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M15 19l-7-7 7-7"></path></svg>
-          Back to Home
-        </button>
-
-        <div className="mb-20 reveal">
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-blue-500/10 border border-blue-500/20 text-blue-400 text-[10px] font-black uppercase tracking-[0.3em] mb-4">
-            Product Portfolio
-          </div>
-          <h1 className="text-4xl md:text-5xl lg:text-7xl font-geist font-light tracking-tighter text-white mb-6">
-            Strategic Digital <br />
-            <span className="gradient-text font-medium">Products</span>
-          </h1>
-          <p className="max-w-2xl text-lg md:text-xl text-white/70 leading-relaxed">
-            Tools engineered to bridge the gap between imagination and execution. Each product is a direct expression of our commitment to ease and flow.
-          </p>
+    <main className="ep">
+      <section className="ep-page-top">
+        <div className="ep-wrap">
+          <h1>Products that turn what’s in your head into something useful.</h1>
+          <p className="ep-lede">One for your company, two for your phone, and one on the way.</p>
         </div>
+      </section>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-8 reveal reveal-delay-2">
-          {products.map((product, idx) => (
-            <div key={idx} className="group glass-card rounded-[3rem] p-10 flex flex-col justify-between border-white/10 hover:border-white/20 transition-all hover:scale-[1.01] duration-500 min-h-[400px]">
-              <div>
-                <div className="flex justify-between items-start mb-8">
-                  <span className="text-[10px] font-black text-blue-400 uppercase tracking-[0.4em]">{product.tag}</span>
-                  <div className={`px-4 py-1.5 rounded-full text-[9px] font-black uppercase tracking-widest border ${
-                    product.status === 'Available' ? 'bg-emerald-500/10 border-emerald-500/30 text-emerald-400' : 'bg-white/5 border-white/10 text-white/40'
-                  }`}>
-                    {product.status}
-                  </div>
-                </div>
-                
-                {/* Product Image/Visual Box */}
-                <div className="aspect-video w-full bg-white/5 border border-white/10 rounded-3xl mb-10 flex items-center justify-center group-hover:bg-white/[0.08] transition-all overflow-hidden relative">
-                   <div className="absolute inset-0 blueprint-bg opacity-5 z-0"></div>
-                   
-                   {/* Custom Visual for specific products */}
-                   {product.id === 'formwiz' ? (
-                     <div className="relative z-10 w-full">
-                       <FormWizVisual />
-                     </div>
-                   ) : product.id === 'colorable' ? (
-                     <ColorableVisual imageUrl={product.imageUrl!} />
-                   ) : (
-                     <img 
-                       src={product.imageUrl} 
-                       alt={product.title} 
-                       className={`absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-110 ${product.showStamp ? 'brightness-[0.4]' : 'brightness-90 group-hover:brightness-100'}`}
-                     />
-                   )}
-
-                   {/* Epiphany Loading Stamp Overlay */}
-                   {product.showStamp && (
-                     <div className="relative z-10 flex flex-col items-center justify-center">
-                        <div className="px-6 py-3 border-4 border-blue-400/60 rounded-xl transform -rotate-12 bg-black/40 backdrop-blur-sm">
-                           <span className="text-2xl md:text-3xl font-geist font-black text-blue-400/80 uppercase tracking-[0.2em] whitespace-nowrap">
-                             Epiphany Loading
-                           </span>
-                        </div>
-                        <div className="mt-4 flex gap-1 animate-pulse">
-                           <div className="w-2 h-2 rounded-full bg-blue-400"></div>
-                           <div className="w-2 h-2 rounded-full bg-blue-400/60"></div>
-                           <div className="w-2 h-2 rounded-full bg-blue-400/30"></div>
-                        </div>
-                     </div>
-                   )}
-                </div>
-
-                <h3 className="text-3xl font-geist font-black text-white mb-4 tracking-tight">{product.title}</h3>
-                <p className="text-white/60 text-lg font-light leading-relaxed max-w-sm">{product.desc}</p>
-              </div>
-
-              <div className="mt-12 pt-8 border-t border-white/10 flex items-center justify-between">
-                {product.status === 'Available' ? (
-                  <a 
-                    href={product.link}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="h-14 px-8 rounded-2xl bg-white text-black font-black uppercase tracking-widest text-[10px] hover:bg-white/90 transition-all flex items-center gap-3 no-underline inline-flex"
-                  >
-                    Get it on Google Play
-                    <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M17 8l4 4m0 0l-4 4m4-4H3"></path></svg>
-                  </a>
-                ) : (
-                  <span className="text-[10px] font-black text-white/20 uppercase tracking-[0.4em]">Waitlist Open</span>
-                )}
-                
-                <div className="flex gap-1">
-                   <div className="w-1 h-1 rounded-full bg-blue-500"></div>
-                   <div className="w-1 h-1 rounded-full bg-purple-500"></div>
-                </div>
+      <section className="ep-raven">
+        <div className="ep-wrap">
+          <div className="ep-raven__top">
+            <div>
+              <h2>Raven, your Company Brain</h2>
+              <p className="ep-lede">
+                Every business has someone who knows how everything works. Raven gives the whole team a place to ask,
+                even when that person is out.
+              </p>
+              <div className="ep-actions">
+                <a href="#contact" onClick={go('contact')} className="ep-btn">Ask us about Raven</a>
               </div>
             </div>
-          ))}
+            <figure>
+              <div className="ep-ask">
+                <p className="ask">A customer wants to cancel a cake order. What do we do?</p>
+                <div className="reply">
+                  <p>Offer a full refund if they call at least five days ahead. After that, offer store credit and tell the shift lead.</p>
+                  <p className="from">From your note “Cake orders and refunds”</p>
+                </div>
+              </div>
+              <figcaption className="ep-caption">Our example, using a made-up bakery.</figcaption>
+            </figure>
+          </div>
+          <dl className="ep-raven__facts">
+            {raven.map(([t, d]) => <div key={t}><dt>{t}</dt><dd>{d}</dd></div>)}
+          </dl>
+          <p className="ep-raven__note">
+            We set Raven up for one department at a time, then keep it current with a monthly plan. Raven is our own
+            software, licensed to your company.
+          </p>
         </div>
-      </div>
-    </div>
+      </section>
+
+      <section className="ep-lit ep-work">
+        <div className="ep-wrap">
+          <h2>Apps you can get today</h2>
+          <div className="ep-work__grid">
+            <article>
+              <ShopScene />
+              <p className="ep-caption">Our illustration of the idea. Drag to compare.</p>
+              <h3>Colorable</h3>
+              <p>Turns your photos into coloring pages you can color on screen or print as a book.</p>
+              <a className="ep-link" href="https://play.google.com/store/apps/details?id=com.magiccoloringbook.colorable" target="_blank" rel="noopener noreferrer">Get Colorable on Google Play</a>
+            </article>
+            <article>
+              <FormDemo />
+              <p className="ep-caption">Our illustration of the idea.</p>
+              <h3>FormWiz</h3>
+              <p>Fills in PDF forms by asking you questions out loud.</p>
+              <a className="ep-link" href="https://play.google.com/store/apps/details?id=com.epiphanyunlimited.formwiz" target="_blank" rel="noopener noreferrer">Get FormWiz on Google Play</a>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section className="ep-better">
+        <div className="ep-wrap ep-split">
+          <div>
+            <h2>Flow Better</h2>
+            <p className="ep-soon">Coming soon</p>
+          </div>
+          <div>
+            <p className="ep-lede">You aren’t broken, just cluttered.</p>
+            <p>
+              Flow Better is a journal that helps you see your own patterns. Write down whatever is on your mind. Over
+              time, it shows you what gives you energy, what drains it, and what keeps coming up.
+            </p>
+            <p>When you know better, you Flow Better.</p>
+            <a href="#contact" onClick={go('contact')} className="ep-link">Ask us to tell you when it’s ready</a>
+            <p className="ep-better__care">Flow Better is for self-reflection. It isn’t medical or mental health care.</p>
+          </div>
+        </div>
+        <svg className="ep-untangle" viewBox="0 0 1200 160" preserveAspectRatio="none" aria-hidden="true">
+          <path d="M-40 95C-32 96 -12 92 10 100C32 108 67 138 90 145C113 152 131 144 148 140C166 137 183 130 194 122C206 115 215 105 220 96C224 87 224 76 221 68C218 59 209 50 200 44C191 38 177 33 165 31C152 29 137 29 124 31C112 33 99 38 89 44C80 49 73 57 69 65C66 73 66 83 69 91C73 99 80 107 89 114C98 120 111 125 125 128C138 131 153 132 167 131C181 130 196 126 208 121C220 116 230 109 237 101C244 93 248 84 249 75C249 66 246 57 241 49C235 42 226 35 216 30C205 25 192 22 179 21C167 20 153 22 141 25C129 28 117 34 109 41C101 47 95 56 92 65C89 74 89 84 93 92C96 101 103 110 111 117C120 123 132 129 144 133C156 136 171 138 184 138C197 137 211 135 222 130C234 126 244 120 252 113C260 106 265 97 268 89C271 81 271 72 269 65C267 58 261 51 256 46C250 41 242 37 235 35C227 33 219 33 212 35C206 37 199 40 196 45C192 50 190 56 191 62C191 69 194 76 199 83C205 89 213 96 222 101C231 106 243 111 255 113C266 116 279 117 291 116C303 116 315 114 325 110C335 107 344 102 351 97C357 92 362 85 364 79C366 73 365 67 364 62C362 57 357 52 352 49C347 46 340 44 333 44C327 43 320 45 314 47C308 50 302 54 299 59C295 64 292 70 292 76C292 82 294 88 297 94C300 100 306 105 312 109C319 114 327 117 335 118C343 120 353 120 361 119C369 118 378 115 385 111C392 107 398 102 403 96C407 91 410 84 412 79C413 73 412 66 411 61C410 56 406 51 403 48C400 45 395 43 391 42C387 42 382 43 379 45C376 47 373 50 372 54C371 58 371 64 372 69C374 74 377 80 382 85C386 90 393 96 400 99C407 103 415 107 423 109C431 110 441 111 449 111C457 110 466 108 473 106C481 103 487 99 493 95C498 91 503 86 506 82C509 78 511 73 512 69C513 65 513 61 513 59C512 57 511 55 510 55C510 55 509 55 508 57C508 59 508 61 510 65C511 68 513 72 516 76C519 80 523 84 528 88C533 92 539 95 546 98C552 101 560 103 567 104C574 104 581 104 588 104C595 103 602 100 609 98C615 95 620 92 625 88C630 84 634 80 637 76C641 73 643 69 645 65C647 62 648 60 649 58C651 56 651 55 653 55C654 55 655 57 656 58C658 60 660 63 663 66C666 69 669 73 673 77C677 80 682 84 687 88C693 91 699 94 705 97C712 99 719 101 726 102C733 103 740 103 747 102C754 101 761 100 768 98C774 95 781 92 787 89C793 86 799 82 804 79C810 76 815 73 820 70C825 67 829 65 834 63C839 62 844 61 849 61C854 61 860 61 866 63C871 64 877 66 884 68C891 71 898 74 906 77C913 80 921 83 930 85C938 88 947 91 957 93C966 94 976 96 985 97C995 97 1005 97 1016 97C1026 96 1036 94 1047 93C1057 91 1068 88 1078 86C1089 84 1100 81 1111 78C1122 75 1133 73 1145 71C1157 68 1169 67 1181 65C1194 64 1214 64 1221 64" vectorEffect="non-scaling-stroke" />
+        </svg>
+      </section>
+    </main>
   );
 };
 

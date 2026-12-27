@@ -33,28 +33,13 @@ const App: React.FC = () => {
     setTarget(null);
   }, [target, currentPage]);
 
-  // Reveal-on-scroll, used by the About and Products pages
-  useEffect(() => {
-    if (currentPage === 'home') return;
-    const observer = new IntersectionObserver((entries) => {
-      entries.forEach(entry => {
-        if (entry.isIntersecting) {
-          entry.target.classList.add('active');
-          observer.unobserve(entry.target);
-        }
-      });
-    }, { threshold: 0.1, rootMargin: '0px 0px -50px 0px' });
-    document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
-    return () => observer.disconnect();
-  }, [currentPage]);
-
   return (
     <div className="relative min-h-screen text-white">
       {showThankYou && <ThankYou onClose={() => setShowThankYou(false)} />}
       {legalType && <LegalOverlay type={legalType} onClose={() => setLegalType(null)} />}
 
       <ParallaxBackground />
-      <Header onNavigate={goToSection} />
+      <Header onNavigate={goToSection} onOpenPage={openPage} currentPage={currentPage} />
 
       {currentPage === 'home' ? (
         <Home
@@ -64,8 +49,8 @@ const App: React.FC = () => {
         />
       ) : (
         currentPage === 'about'
-          ? <About onBack={() => openPage('home')} />
-          : <Products onBack={() => openPage('home')} />
+          ? <About onNavigate={goToSection} onProductsClick={() => openPage('products')} />
+          : <Products onNavigate={goToSection} />
       )}
 
       <Footer

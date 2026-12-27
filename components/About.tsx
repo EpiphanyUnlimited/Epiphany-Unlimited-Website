@@ -1,145 +1,105 @@
-
 import React from 'react';
 
-const About: React.FC<{ onBack: () => void }> = ({ onBack }) => {
+const es = [
+  ['Empathy', 'We start by listening, so the work fits how you really live and work.'],
+  ['Empowerment', 'You finish with something you can use yourself.'],
+  ['Enlightenment', 'We explain what we’re doing and why, in plain words.'],
+  ['Enlivenment', 'The work should feel alive. If it wouldn’t make you smile, we keep going.'],
+];
+
+const flow = [['F', 'or'], ['L', 'ove'], ['O', 'f'], ['W', 'hatever']];
+
+const standards = [
+  ['Customer passion', 'Your goals set the direction. We care how it turns out for you.'],
+  ['Integrity', 'Clear prices, honest answers, and no surprises from start to finish.'],
+  ['Speed', 'We move quickly without rushing the thinking.'],
+  ['Synchronization', 'We get people, processes and tools working in the same rhythm.'],
+  ['Communication', 'You hear from us in plain language, and you always know what’s next.'],
+];
+
+interface AboutProps {
+  onNavigate: (id: string) => void;
+  onProductsClick: () => void;
+}
+
+const About: React.FC<AboutProps> = ({ onNavigate, onProductsClick }) => {
+  const go = (id: string) => (e: React.MouseEvent) => { e.preventDefault(); onNavigate(id); };
   return (
-    <div className="min-h-screen bg-transparent pt-32 pb-20 selection:bg-blue-500/30">
-      <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
-        <button 
-          onClick={onBack}
-          className="mb-12 flex items-center gap-2 text-white/40 hover:text-white transition-colors group font-geist reveal"
-        >
-          <svg className="w-5 h-5 transform group-hover:-translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M15 19l-7-7 7-7"></path></svg>
-          Back to Home
-        </button>
+    <main className="ep">
+      <section className="ep-page-top">
+        <div className="ep-wrap">
+          <h1>Everything we do is for ease and flow.</h1>
+          <p className="ep-lede">
+            That line guides every project at Epiphany Unlimited. We call it the 4 E’s and FLOW, and here is what it means.
+          </p>
+        </div>
+      </section>
 
-        <article className="glass-card rounded-[3rem] p-8 md:p-16 border-white/10 shadow-2xl relative overflow-hidden reveal">
-          <div className="absolute top-0 right-0 p-12 opacity-5 pointer-events-none">
-             <svg width="400" height="400" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="0.05"><path d="M12 2v20M2 12h20M5.6 5.6l12.8 12.8M5.6 18.4L18.4 5.6" /></svg>
+      <section className="ep-lit ep-values">
+        <div className="ep-wrap">
+          <h2>The 4 E’s</h2>
+          <dl>
+            {es.map(([t, d]) => <div key={t}><dt>{t}</dt><dd>{d}</dd></div>)}
+          </dl>
+        </div>
+      </section>
+
+      <section className="ep-flow">
+        <div className="ep-wrap ep-split">
+          <h2 aria-label="FLOW: For Love Of Whatever">
+            {flow.map(([a, b]) => <span key={a} aria-hidden="true"><b>{a}</b>{b}</span>)}
+          </h2>
+          <div>
+            <p className="ep-lede">
+              For love of whatever drives you: your family, your customers, your craft, or the reason you opened the doors.
+            </p>
+            <p>
+              We ask about that first. It’s what makes your story yours, and it keeps the work pointed at what matters to you.
+            </p>
           </div>
+        </div>
+      </section>
 
-          <header className="mb-16 reveal reveal-delay-1">
-            <h1 className="text-4xl md:text-5xl lg:text-6xl font-geist font-light mb-6 tracking-tighter leading-tight">
-              About <span className="text-[#60a5fa] font-semibold">Epiphany Unlimited, Inc.</span>
-            </h1>
-            <div className="relative inline-block">
-              <p className="text-2xl md:text-4xl lg:text-5xl font-serif-brand italic text-white/90 leading-snug">
-                “Everything we do is for ease and flow.”
-              </p>
-              <div className="absolute -bottom-4 left-0 w-24 h-1 bg-gradient-to-r from-blue-500 to-transparent"></div>
+      <section className="ep-story">
+        <div className="ep-wrap ep-split">
+          <h2>Why I started this</h2>
+          <div>
+            <p>
+              I’m Brian Ballentine. I spent more than 30 years in corporate IT, through restructures and rounds of
+              layoffs. I started Epiphany Unlimited to build stability of my own, and to help other people do the same.
+            </p>
+            <p>
+              As a process improvement consultant and Lean Six Sigma Green Belt, I look for what slows people down and
+              fix the cause, not just the symptom. As a children’s book author, I look for the story. Your business needs both.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section className="ep-lit ep-values ep-values--five">
+        <div className="ep-wrap">
+          <h2>What you can expect from us</h2>
+          <dl>
+            {standards.map(([t, d]) => <div key={t}><dt>{t}</dt><dd>{d}</dd></div>)}
+          </dl>
+        </div>
+      </section>
+
+      <section className="ep-sample">
+        <div className="ep-wrap ep-split">
+          <h2>Passion + Focus + Follow Through = Success</h2>
+          <div>
+            <p>
+              That’s how we move an idea to finished work. You bring the passion. We help with the focus and the follow through.
+            </p>
+            <div className="ep-actions">
+              <a href="#contact" onClick={go('contact')} className="ep-btn">Tell us your story</a>
+              <button type="button" className="ep-link" onClick={onProductsClick}>See our products</button>
             </div>
-          </header>
-
-          <div className="space-y-16 text-lg md:text-xl leading-relaxed text-white/80 font-geist font-light">
-            
-            {/* Philosophical Foundation */}
-            <section className="space-y-8 reveal reveal-delay-2">
-              <p>
-                At <strong>Epiphany Unlimited, Inc.</strong>, that line is more than a clever phrase—it is the lens for every decision, design, and deliverable. 
-              </p>
-              <p>
-                For us, “for ease and flow” has a specific meaning:
-              </p>
-              
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-                <div className="p-8 bg-white/5 rounded-3xl border border-white/10 hover:bg-white/[0.08] transition-all hover:scale-[1.02] duration-300 shadow-xl group">
-                  <h3 className="text-blue-400 font-bold uppercase tracking-[0.25em] text-xs md:text-sm mb-4 group-hover:tracking-[0.35em] transition-all">4E’s</h3>
-                  <p className="text-xl md:text-2xl font-bold leading-tight text-white/90">Everything is done <em className="text-blue-300 not-italic">empathetically</em>, to <em className="text-blue-300 not-italic">empower</em>, with <em className="text-blue-300 not-italic">enlightenment</em> and <em className="text-blue-300 not-italic">enlivenment</em>.</p>
-                </div>
-                <div className="p-8 bg-white/5 rounded-3xl border border-white/10 hover:bg-white/[0.08] transition-all hover:scale-[1.02] duration-300 shadow-xl group">
-                  <h3 className="text-purple-400 font-bold uppercase tracking-[0.25em] text-xs md:text-sm mb-4 group-hover:tracking-[0.35em] transition-all">F.L.O.W.</h3>
-                  <p className="text-xl md:text-2xl font-bold leading-tight text-white/90">We move <em className="text-purple-300 not-italic">For Love Of Whatever</em> drives you: your goals, your people, your why.</p>
-                </div>
-              </div>
-              <p className="reveal text-white/60">This philosophy keeps your projects human, intuitive, and aligned with what matters most to you.</p>
-            </section>
-
-            {/* Quote Style Blurb */}
-            <section className="py-12 reveal">
-              <div className="relative p-12 md:p-14 bg-gradient-to-br from-blue-500/10 via-transparent to-purple-500/10 rounded-[3rem] border border-white/10 text-center">
-                <div className="absolute top-0 left-1/2 -translate-x-1/2 -translate-y-1/2 px-8 py-3 bg-[#001a33] border border-white/20 rounded-full text-blue-400 text-xs md:text-sm font-black uppercase tracking-[0.5em] shadow-xl">
-                  The Standard
-                </div>
-                <blockquote className="text-2xl md:text-3xl lg:text-4xl font-serif-brand italic text-white leading-relaxed drop-shadow-md max-w-2xl mx-auto">
-                  "Whether it is SaaS, done-for-you services, consultations, or digital products, these are the standards you can feel in every interaction."
-                </blockquote>
-              </div>
-            </section>
-
-            {/* Energy Conductors */}
-            <section className="space-y-10 reveal">
-              <h2 className="text-3xl md:text-4xl font-semibold text-white tracking-tight border-b border-white/10 pb-6">What You Can Expect With Us</h2>
-              <p className="text-white/60">Epiphany Unlimited is built on five <strong>energy conductors</strong> that shape how we work with every client and collaborator. These are our internal “energy KPIs” that tell us if something is truly in alignment:</p>
-              
-              <div className="grid grid-cols-1 gap-6">
-                {[
-                  { t: 'Customer Passion', d: 'Your outcomes are our obsession.' },
-                  { t: 'Integrity', d: 'Clear, honest, and values-driven from start to finish.' },
-                  { t: 'Speed', d: 'We move quickly without sacrificing quality or thought.' },
-                  { t: 'Synchronization', d: 'People, processes, and platforms pulled into the same rhythm.' },
-                  { t: 'Communication', d: 'No jargon walls; just real, ongoing, two-way clarity.' }
-                ].map((item, i) => (
-                  <div key={i} className={`flex gap-8 p-6 rounded-[2rem] hover:bg-white/5 border border-transparent hover:border-white/10 transition-all group reveal reveal-delay-${i % 3}`}>
-                    <span className="text-4xl font-black text-blue-500/20 group-hover:text-blue-500/50 transition-colors shrink-0">0{i+1}</span>
-                    <div>
-                      <h4 className="font-bold text-white uppercase tracking-widest text-base mb-2 group-hover:text-blue-400 transition-colors">{item.t}</h4>
-                      <p className="text-white/50 text-base md:text-lg leading-snug">{item.d}</p>
-                    </div>
-                  </div>
-                ))}
-              </div>
-            </section>
-
-            {/* Experience */}
-            <section className="space-y-8 reveal">
-              <h2 className="text-3xl md:text-4xl font-semibold text-white tracking-tight border-b border-white/10 pb-6">Experience You Can Lean On</h2>
-              <p>
-                After 30+ years in <strong>I.T. in corporate America</strong>, navigating restructures and layoff waves, Epiphany Unlimited was born from a decision: to create stability from the inside out.
-              </p>
-              <div className="bg-white/5 rounded-[3rem] p-8 md:p-14 border border-white/10 space-y-12">
-                <p className="italic font-medium text-blue-400 uppercase tracking-widest text-sm md:text-lg text-center md:text-left leading-relaxed opacity-80">
-                  As an experienced process improvement consultant and Lean Six Sigma Green Belt, I ensure that our work is grounded in rigor:
-                </p>
-                <ul className="grid grid-cols-1 md:grid-cols-3 gap-12">
-                  <li className="space-y-6 group text-center md:text-left">
-                    <div className="w-24 h-24 rounded-[2rem] bg-blue-500/10 flex items-center justify-center text-blue-400 mx-auto md:mx-0 shadow-xl border border-white/5">
-                      <svg className="w-12 h-12" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="1" d="M9 17V7m0 10a2 2 0 01-2 2H5a2 2 0 01-2-2V7a2 2 0 012-2h2a2 2 0 012 2m0 10a2 2 0 002 2h2a2 2 0 002-2M9 7a2 2 0 012-2h2a2 2 0 012 2m0 10V7m0 10a2 2 0 002 2h2a2 2 0 002-2V7a2 2 0 00-2-2h-2a2 2 0 00-2 2" /></svg>
-                    </div>
-                    <p className="text-lg text-white/70 leading-relaxed font-light">Mapping and improving processes, not just patching pain points.</p>
-                  </li>
-                  <li className="space-y-6 group text-center md:text-left">
-                    <div className="w-24 h-24 rounded-[2rem] bg-blue-500/10 flex items-center justify-center text-blue-400 mx-auto md:mx-0 shadow-xl border border-white/5">
-                      <svg className="w-12 h-12" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="1" d="M19.428 15.428a2 2 0 00-1.022-.547l-2.387-.477a6 6 0 00-3.86.517l-.673.337a4 4 0 01-2.586.345l-1.1-.22m7.628-2.501a4 4 0 01-.444-1.184L14.94 8.532a4 4 0 011.68-3.354l.176-.118a2 2 0 012.335.174l2.507 2.107a2 2 0 01.583 1.732l-.512 3.073a2 2 0 01-1.001 1.428z" /></svg>
-                    </div>
-                    <p className="text-lg text-white/70 leading-relaxed font-light">Reducing friction and waste so energy goes where it matters most.</p>
-                  </li>
-                  <li className="space-y-6 group text-center md:text-left">
-                    <div className="w-24 h-24 rounded-[2rem] bg-blue-500/10 flex items-center justify-center text-blue-400 mx-auto md:mx-0 shadow-xl border border-white/5">
-                      <svg className="w-12 h-12" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="1" d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6" /></svg>
-                    </div>
-                    <p className="text-lg text-white/70 leading-relaxed font-light">Turning complex systems into clean, repeatable, natural flows.</p>
-                  </li>
-                </ul>
-              </div>
-            </section>
-
-            {/* Success Formula */}
-            <section className="reveal">
-              <div className="p-12 md:p-20 bg-gradient-to-br from-blue-500/20 via-black/40 to-purple-500/20 rounded-[3rem] border border-white/10 text-center shadow-[0_0_80px_rgba(59,130,246,0.1)] relative overflow-hidden group">
-                <div className="absolute inset-0 blueprint-bg opacity-5 pointer-events-none"></div>
-                <h2 className="text-xs font-bold text-blue-400 uppercase tracking-[0.5em] mb-8">Our Definition of Success</h2>
-                <p className="text-4xl md:text-6xl font-geist font-black tracking-tighter text-white mb-8 group-hover:scale-[1.02] transition-transform duration-700">
-                  Passion + Focus + Follow Through = Success
-                </p>
-                <p className="text-white/70 max-w-3xl mx-auto text-lg md:text-xl leading-relaxed">
-                  This is how priorities are set, progress is measured, and ideas are turned into real outcomes. It guides how Epiphany Unlimited designs systems, builds workflows, and supports you in moving from “idea” to “implemented.”
-                </p>
-              </div>
-            </section>
           </div>
-        </article>
-      </div>
-    </div>
+        </div>
+      </section>
+    </main>
   );
 };
 
