@@ -21,12 +21,19 @@ const steps = [
   ['Publish', 'We create the finished pieces, and you approve each one.'],
 ];
 
+const rights = [
+  ['First video', '$750', '$1,000'],
+  ['Story packages', 'From $2,400', 'From $3,200'],
+  ['Website with voice agent', 'From $5,900, plus $350 a month', 'From $7,900, plus $350 a month'],
+];
+
 const faqs = [
   ['I don’t have anything organized. Is that a problem?', 'No. That’s the reason to call us. Bring what you have.'],
-  ['Can I order just one thing?', 'Yes. Every service is available à la carte. Tell us the piece you need and we’ll give you a fixed price for it.'],
+  ['Can I order just one thing?', 'Yes. Every service is available à la carte. Tell us the piece you need and we’ll quote it after a short consultation. The more you order, the lower the price per piece.'],
   ['Will it look like AI made it?', 'We build around your real voice, photos and people. You approve everything before it’s published.'],
-  ['Who owns the finished work?', 'You own the finished pieces you pay for. Your agreement spells out the details.'],
-  ['What does it cost?', 'Your first finished video is $750. Story packages start at $2,400. A website with a voice agent starts at $5,900, plus $350 a month. You get a fixed price before we start.'],
+  ['Who owns the finished work?', 'You choose. The standard price lets you use the finished pieces in your own marketing for as long as you like. For about a third more, we transfer our rights and the editable files to you. Your own story, photos and recordings are always yours.'],
+  ['What happens to my photos and recordings?', 'We use them only for your project, and we delete them whenever you ask.'],
+  ['What does it cost?', 'Your first finished video starts at $750. Story packages start at $2,400. A website with a voice agent starts at $5,900, plus $350 a month. Single pieces and larger orders are quoted after a consultation. You always see the price before we start.'],
 ];
 
 /** Plays once: a scrambled shape resolves into the lit bulb. Shows the final still if motion is reduced. */
@@ -121,7 +128,10 @@ const Home: React.FC<HomeProps> = ({ onNavigate, onAboutClick, onProductsClick }
           <div className="ep-carte">
             <div>
               <h3>Need just one piece? Order à la carte.</h3>
-              <p>You don’t have to buy a package. Any of these is available on its own, at a fixed price.</p>
+              <p>
+                You don’t have to buy a package. Prices are set in a short consultation, because they depend on volume:
+                the more you order, the lower the price per piece.
+              </p>
               <a href="#contact" onClick={go('contact')} className="ep-link">Ask about a single piece</a>
             </div>
             <ul>{pieces.map(p => <li key={p}>{p}</li>)}</ul>
@@ -167,7 +177,8 @@ const Home: React.FC<HomeProps> = ({ onNavigate, onAboutClick, onProductsClick }
           </div>
 
           <div className="ep-books">
-            <article className="ep-book ep-book--dino">
+            <article className="ep-book">
+              <img src="/media/dinosaurs-cover.webp" width={886} height={581} loading="lazy" alt="Cover of Dinosaurs Are Never Out of Style: a crocheted pterodactyl flying over a jungle" />
               <h3>Dinosaurs Are Never Out of Style</h3>
               <p className="by">A children’s book by Brian Ballentine</p>
               <p>
@@ -176,7 +187,8 @@ const Home: React.FC<HomeProps> = ({ onNavigate, onAboutClick, onProductsClick }
               </p>
               <a className="ep-link" href="https://www.amazon.com/dp/B0HFMFHG64" target="_blank" rel="noopener noreferrer">See the dinosaur book on Amazon</a>
             </article>
-            <article className="ep-book ep-book--cow">
+            <article className="ep-book">
+              <img src="/media/unicorn-cover.webp" width={900} height={675} loading="lazy" alt="Cover of Legend of the Cow Print Unicorn: a black and white spotted unicorn beside a stream" />
               <h3>Legend of the Cow Print Unicorn</h3>
               <p className="by">A children’s book by Brian Ballentine</p>
               <p>
@@ -225,12 +237,38 @@ const Home: React.FC<HomeProps> = ({ onNavigate, onAboutClick, onProductsClick }
           <div>
             <p>
               After a short call, we’ll make one small sample from your own story. It’s watermarked and yours to view
-              for 14 days. Like it? The finished version is <strong>$750</strong>, you own it, and the $750 counts
-              toward any larger package.
+              for 14 days. Like it? The finished version starts at <strong>$750</strong>, and what you pay counts toward
+              any larger package.
             </p>
             <p>We make a limited number of samples each month.</p>
             <SampleButton />
           </div>
+        </div>
+      </section>
+
+      <section className="ep-lit ep-rights">
+        <div className="ep-wrap">
+          <h2>Use it, or own it</h2>
+          <p className="ep-rights__intro">
+            Your story, photos and recordings are always yours. For the finished pieces we make, you choose.
+          </p>
+          <table>
+            <thead>
+              <tr><td /><th scope="col">Use it</th><th scope="col">Own it</th></tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row">What you get</th>
+                <td>Use the finished pieces in your own marketing for as long as you like. We keep the rights and the editable files.</td>
+                <td>We transfer our rights and the editable files to you. Change them, resell them, or take them to another team.</td>
+              </tr>
+              {rights.map(([n, a, b]) => <tr key={n}><th scope="row">{n}</th><td className="price">{a}</td><td className="price">{b}</td></tr>)}
+            </tbody>
+          </table>
+          <p className="ep-rights__note">
+            Start with “Use it” and upgrade within 12 months by paying the difference. Websites and voice agents
+            stay live while your monthly plan is active.
+          </p>
         </div>
       </section>
 
