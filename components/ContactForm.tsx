@@ -14,6 +14,9 @@ const ContactForm: React.FC<ContactFormProps> = ({ onClose }) => {
     referral: ''
   });
   const [submitted, setSubmitted] = useState(false);
+  const [sending, setSending] = useState(false);
+  const [error, setError] = useState(false);
+  const [botField, setBotField] = useState('');
 
   const servicesList = [
     'Process improvements', 
@@ -36,20 +39,40 @@ const ContactForm: React.FC<ContactFormProps> = ({ onClose }) => {
     'Other'
   ];
 
-  const handleSubmit = (e: React.FormEvent) => {
+  // Delivered by Netlify Forms. Field names must match the hidden "contact" form in index.html.
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    // Simulate back-end saving
-    const submissions = JSON.parse(localStorage.getItem('epiphany_submissions') || '[]');
-    submissions.push({ ...formData, date: new Date().toISOString() });
-    localStorage.setItem('epiphany_submissions', JSON.stringify(submissions));
+    if (sending) return;
+    setSending(true);
+    setError(false);
 
-    // Simulated email notification
-    console.log('NOTIFYING: info@epiphanyunltld.com — New Submission from:', formData.email);
-    
-    setSubmitted(true);
-    setTimeout(() => {
-      onClose();
-    }, 2500);
+    try {
+      const response = await fetch('/', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+        body: new URLSearchParams({
+          'form-name': 'contact',
+          'bot-field': botField,
+          company: formData.company,
+          name: formData.name,
+          phone: formData.phone,
+          email: formData.email,
+          services: formData.services.join(', '),
+          referral: formData.referral
+        }).toString()
+      });
+      if (!response.ok) throw new Error(`Form submission failed: ${response.status}`);
+
+      setSubmitted(true);
+      setTimeout(() => {
+        onClose();
+      }, 5000);
+    } catch (err) {
+      console.error(err);
+      setError(true);
+    } finally {
+      setSending(false);
+    }
   };
 
   const toggleService = (service: string) => {
@@ -68,8 +91,8 @@ const ContactForm: React.FC<ContactFormProps> = ({ onClose }) => {
           <div className="w-24 h-24 bg-blue-500/20 rounded-full flex items-center justify-center mx-auto mb-8 border border-blue-500/30 shadow-[0_0_50px_rgba(59,130,246,0.3)]">
             <svg className="w-12 h-12 text-blue-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="3" d="M5 13l4 4L19 7"></path></svg>
           </div>
-          <h2 className="text-4xl font-geist font-bold mb-4 tracking-tighter">Engagement Received</h2>
-          <p className="text-white/60 text-lg">Your epiphany is currently being drafted by our strategy team.</p>
+          <h2 className="text-4xl font-geist font-bold mb-4 tracking-tighter">Message Sent</h2>
+          <p className="text-white/60 text-lg">Thank you. We have your message and will be in touch.</p>
         </div>
       </div>
     );
@@ -88,6 +111,17 @@ const ContactForm: React.FC<ContactFormProps> = ({ onClose }) => {
         </div>
         
         <form onSubmit={handleSubmit} className="space-y-6">
+          {/* Spam trap: hidden from people, filled in by bots */}
+          <input
+            type="text"
+            name="bot-field"
+            className="hidden"
+            tabIndex={-1}
+            autoComplete="off"
+            aria-hidden="true"
+            value={botField}
+            onChange={e => setBotField(e.target.value)}
+          />
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div className="space-y-1">
               <label className="text-[10px] font-bold text-white/30 uppercase tracking-widest ml-1">Company</label>
@@ -177,11 +211,19 @@ const ContactForm: React.FC<ContactFormProps> = ({ onClose }) => {
             </div>
           </div>
 
+          {error && (
+            <p role="alert" className="text-sm text-red-300 bg-red-500/10 border border-red-500/30 rounded-2xl px-6 py-4">
+              Your message didn't send. Please try again, or email us at{' '}
+              <a href="mailto:info@epiphanyunltd.com" className="underline font-semibold">info@epiphanyunltd.com</a>.
+            </p>
+          )}
+
           <button 
             type="submit"
-            className="w-full h-16 bg-white text-black font-black rounded-2xl hover:bg-white/90 transition-all uppercase tracking-widest text-sm shadow-xl shadow-white/5 active:scale-[0.98]"
+            disabled={sending}
+            className="disabled:opacity-60 disabled:cursor-not-allowed w-full h-16 bg-white text-black font-black rounded-2xl hover:bg-white/90 transition-all uppercase tracking-widest text-sm shadow-xl shadow-white/5 active:scale-[0.98]"
           >
-            Submit Request
+            {sending ? 'Sending...' : 'Submit Request'}
           </button>
         </form>
       </div>
