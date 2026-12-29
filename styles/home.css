@@ -116,6 +116,14 @@ body { margin: 0; background: var(--ink); overflow-x: hidden; }
 .ep-book .ep-link { display: inline-block; margin-top: 1rem; }
 .ep-more { margin-top: 2.5rem; }
 
+/* What's new */
+.ep-news { padding-top: 6rem; }
+.ep-news .ep-more { margin-top: 1.25rem; }
+.ep-news li { padding-block: 1.35rem; border-top: 1px solid var(--rule); }
+.ep-news .when { color: var(--brass); font-weight: 600; font-size: 1rem; }
+.ep-news h3 { margin-block: .15rem .35rem; }
+.ep-news h3 + p { color: #d6e5f8; }
+
 /* Real people, about */
 .ep-people { padding-block: 6rem; }
 .ep-people .ep-lede { margin-top: 1.25rem; }
@@ -235,6 +243,7 @@ body { margin: 0; background: var(--ink); overflow-x: hidden; }
   .ep-pair, .ep-work__grid, .ep-books, .ep-how ol, .ep-form { grid-template-columns: 1fr; }
   .ep-exchange, .ep-services, .ep-work, .ep-people, .ep-faq, .ep-contact { padding-block: 4rem; }
   .ep-how, .ep-about { padding-bottom: 4rem; }
+  .ep-news { padding-top: 4rem; }
   .ep-exchange td { padding-right: 1rem; }
   .ep-rights { padding-block: 4rem; }
   .ep-rights thead td { display: none; }

@@ -22,6 +22,13 @@ const steps = [
   ['Publish', 'We create the finished pieces, and you approve each one.'],
 ];
 
+const news = [
+  ['December 2026', 'Raven is ready for clients', 'Raven is the software behind our Company Brain service. It gives your team one place to ask how things are done.'],
+  ['December 2026', 'Use it, or own it', 'Use the finished pieces in your marketing, or pay about a third more and we transfer our rights and the editable files to you.'],
+  ['August 2026', 'Colorable and FormWiz reach version 1.0', 'Both Android apps are on Google Play. Colorable includes a Kids Mode that needs no account.'],
+  ['July 2026', 'We put Raven to work on ourselves', 'The first version went live with our own company’s notes before we offered it to anyone else.'],
+];
+
 const rights = [
   ['First video', '$750', '$1,000'],
   ['Story packages', 'From $2,400', 'From $3,200'],
@@ -196,6 +203,20 @@ const Home: React.FC<HomeProps> = ({ onNavigate, onAboutClick, onProductsClick }
             </article>
           </div>
           <p className="ep-more"><button type="button" className="ep-link" onClick={onProductsClick}>See all our products</button></p>
+        </div>
+      </section>
+
+      <section id="whats-new" className="ep-news">
+        <div className="ep-wrap ep-split">
+          <div>
+            <h2>What’s new</h2>
+            <p className="ep-more"><button type="button" className="ep-link" onClick={onProductsClick}>See Raven and our apps</button></p>
+          </div>
+          <ul>
+            {news.map(([when, title, text]) => (
+              <li key={title}><p className="when">{when}</p><h3>{title}</h3><p>{text}</p></li>
+            ))}
+          </ul>
         </div>
       </section>
 
