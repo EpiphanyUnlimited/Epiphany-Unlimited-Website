@@ -75,10 +75,11 @@ const Home: React.FC<HomeProps> = ({ onNavigate, onAboutClick, onProductsClick }
       <section className="ep-hero">
         <div className="ep-wrap ep-hero__grid">
           <div className="ep-hero__copy">
-            <h1>You have the story. We turn it into videos, books and a website that talks.</h1>
+            <h1>Your story and <span className="whitespace-nowrap">know-how</span> are in your head. We put them to work.</h1>
             <p className="ep-lede">
-              Tell us about your business in one recorded conversation. Add your old photos and documents.
-              We turn them into marketing that looks and sounds like you.
+              It starts with one recorded conversation. We turn your story into videos, books and social posts that
+              sound like you. When you’re ready, we set up AI tools that answer customers’ questions and help your
+              team find what they need.
             </p>
             <div className="ep-actions">
               <SampleButton />
