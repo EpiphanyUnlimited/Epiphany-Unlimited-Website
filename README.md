@@ -9,6 +9,7 @@ Epiphany Unlimited, Inc. turns small businesses' stories, photos and know-how in
 - **Story to Content:** one recorded conversation becomes short videos, social posts, storyboards or an illustrated book.
 - **Talking Website:** a website with a voice agent that answers visitors' questions from approved information.
 - **Company Brain:** one place for a team to ask how the work gets done, powered by Raven, our own software.
+- **Custom Apps:** a service that becomes part of how a business runs, built into an app of its own.
 - **À la carte:** any single piece, quoted after a short consultation.
 
 We also make [Colorable](https://play.google.com/store/apps/details?id=com.magiccoloringbook.colorable) and [FormWiz](https://play.google.com/store/apps/details?id=com.epiphanyunlimited.formwiz) for Android. Flow Better, a journal for self-reflection, is coming soon.

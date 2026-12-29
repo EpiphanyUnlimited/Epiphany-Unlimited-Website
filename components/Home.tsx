@@ -115,9 +115,19 @@ const Home: React.FC<HomeProps> = ({ onNavigate, onAboutClick, onProductsClick }
               <p className="ep-fit">Good for family businesses, local shops, and founders with a story worth telling.</p>
             </div>
           </article>
-          <div className="ep-pair">
+          <div className="ep-lead ep-lead--second">
+            <h3>Put your <span className="whitespace-nowrap">know-how</span> to work</h3>
+            <div>
+              <p>
+                When you’re ready, we set up AI tools that use what you and your team already know. Our founder,
+                Brian Ballentine, spent more than 30 years in corporate IT and is a Lean Six Sigma Green Belt, so we
+                look at how the work gets done before we add any technology.
+              </p>
+            </div>
+          </div>
+          <div className="ep-trio">
             <article>
-              <h3>Talking Website</h3>
+              <h4>Talking Website</h4>
               <p>
                 A website with motion, personality and a voice agent that answers visitors’ questions, even when
                 you’re busy with a customer. It answers from information you’ve approved, and passes the rest to you.
@@ -125,12 +135,20 @@ const Home: React.FC<HomeProps> = ({ onNavigate, onAboutClick, onProductsClick }
               <p className="ep-fit">Good for businesses that miss calls or answer the same questions every day.</p>
             </article>
             <article>
-              <h3>Company Brain</h3>
+              <h4>Company Brain</h4>
               <p>
                 We gather what your team knows into one place people can ask. We sit down with your staff, map how
                 the work gets done, and give each process an owner and a review date.
               </p>
               <p className="ep-fit">Good for teams that depend on one person’s memory, or train new people often.</p>
+            </article>
+            <article>
+              <h4>Custom Apps</h4>
+              <p>
+                When a service becomes part of how you run your business, we can build it into an app of your own.
+                We’ve built and published two of our own: Colorable and FormWiz.
+              </p>
+              <p className="ep-fit">Good for businesses that repeat the same task and have outgrown spreadsheets or paper.</p>
             </article>
           </div>
 
@@ -146,10 +164,6 @@ const Home: React.FC<HomeProps> = ({ onNavigate, onAboutClick, onProductsClick }
             <ul>{pieces.map(p => <li key={p}>{p}</li>)}</ul>
           </div>
 
-          <p className="ep-own">
-            <strong>Ready to own it?</strong> When a service becomes part of how you run your business, we can build
-            it into an app of your own.
-          </p>
         </div>
       </section>
 
