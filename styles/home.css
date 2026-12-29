@@ -69,14 +69,15 @@ body { margin: 0; background: var(--ink); overflow-x: hidden; }
 .ep-lead { display: grid; grid-template-columns: 5fr 7fr; gap: 1rem 5rem; margin-top: 2.5rem; padding-block: 2.5rem; border-top: 2px solid var(--brass); }
 .ep-lead h3 { font-size: clamp(2rem, 4vw, 3.25rem); line-height: 1.1; color: var(--glow); }
 .ep-lead p:first-child { font-size: 1.35rem; line-height: 1.5; }
-.ep-pair { display: grid; grid-template-columns: 1fr 1fr; gap: 3rem 5rem; padding-block: 2.5rem; border-top: 1px solid var(--rule); }
-.ep-pair h3 { font-size: 1.75rem; margin-bottom: .75rem; }
+.ep-lead--second { margin-top: 1.5rem; padding-bottom: 2rem; }
+.ep-lead--second h3 { font-size: clamp(1.75rem, 3.2vw, 2.5rem); }
+.ep-trio { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2.5rem 3rem; padding-block: 2.25rem 2.5rem; border-top: 1px solid var(--rule); }
+.ep-trio h4 { font-family: var(--display); font-size: 1.6rem; line-height: 1.25; font-weight: 600; margin-bottom: .75rem; }
 .ep-fit { margin-top: 1rem; color: var(--glass); }
 .ep-carte { display: grid; grid-template-columns: 5fr 7fr; gap: 2rem 5rem; margin-top: 1.5rem; padding: 2.5rem; background: rgba(27, 62, 124, .45); border-radius: 1.25rem; }
 .ep-carte p { margin: .75rem 0 1.25rem; }
 .ep-carte ul { columns: 2; column-gap: 2.5rem; font-size: 1.2rem; align-self: center; }
 .ep-carte li { break-inside: avoid; padding-block: .35rem; }
-.ep-own { margin-top: 2.5rem; max-width: 44rem; }
 
 /* How it works */
 .ep-how { padding-block: 0 6rem; }
@@ -227,7 +228,8 @@ body { margin: 0; background: var(--ink); overflow-x: hidden; }
   .ep-nav .ep-btn { margin-top: 1.25rem; }
   .ep-split, .ep-lead, .ep-carte { grid-template-columns: 1fr; }
   .ep-how ol { grid-template-columns: 1fr 1fr; }
-  .ep-pair, .ep-work__grid, .ep-books { gap: 2.5rem; }
+  .ep-trio { grid-template-columns: 1fr; }
+  .ep-work__grid, .ep-books { gap: 2.5rem; }
 }
 @media (max-width: 44rem) {
   .ep-page-top { padding-block: 7.5rem 3rem; }
@@ -240,7 +242,7 @@ body { margin: 0; background: var(--ink); overflow-x: hidden; }
   .ep-hero__grid { grid-template-columns: 1fr; gap: 0; min-height: 0; }
   .ep-hero__copy { padding-block: 2.5rem 1rem; }
   .ep-bulb { max-height: 24rem; margin-bottom: 2rem; }
-  .ep-pair, .ep-work__grid, .ep-books, .ep-how ol, .ep-form { grid-template-columns: 1fr; }
+  .ep-work__grid, .ep-books, .ep-how ol, .ep-form { grid-template-columns: 1fr; }
   .ep-exchange, .ep-services, .ep-work, .ep-people, .ep-faq, .ep-contact { padding-block: 4rem; }
   .ep-how, .ep-about { padding-bottom: 4rem; }
   .ep-news { padding-top: 4rem; }
